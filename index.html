@@ -38,6 +38,14 @@
     .sb-section { font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #555; padding: 18px 20px 6px; }
     .nav-item { display: flex; align-items: center; gap: 10px; padding: 11px 20px; border-left: 3px solid transparent; cursor: pointer; transition: all 0.15s; color: #666; font-size: 13px; font-weight: 500; user-select: none; }
     .nav-item:hover { background: rgba(255,255,255,0.03); color: #ccc; }
+    .sb-home { display: flex; align-items: center; gap: 10px; margin: 14px 12px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; color: var(--off-white); font-size: 13px; font-weight: 600; text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+    .sb-home:hover { border-color: var(--lime); color: var(--white); }
+    .leave-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.7); }
+    .leave-modal.open { display: flex; }
+    .leave-box { max-width: 420px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+    .leave-box h3 { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 10px; letter-spacing: -0.01em; }
+    .leave-box p { font-size: 14px; color: var(--off-white); line-height: 1.6; margin-bottom: 22px; }
+    .leave-box .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin: 0; }
     .nav-item.active { border-left-color: var(--lime); background: var(--lime-dim); color: var(--white); }
     .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: #333; flex-shrink: 0; transition: background 0.15s; }
     .nav-item.active .nav-dot { background: var(--lime); }
@@ -69,9 +77,13 @@
     /* PROGRESS */
     .progress-wrap { margin-bottom: 32px; }
     .progress-steps { display: flex; gap: 6px; }
-    .pstep { height: 3px; flex: 1; background: var(--border); border-radius: 3px; transition: background 0.3s; }
-    .pstep.done { background: var(--lime); }
-    .pstep.active { background: rgba(176,242,51,0.45); }
+    /* numbered section steps: click any number to jump to that section */
+    .pstep { flex: 1; min-width: 0; height: 30px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: transparent;
+      color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+    .pstep:hover { border-color: rgba(176,242,51,0.5); color: var(--white); }
+    .pstep:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+    .pstep.done { background: var(--lime); border-color: var(--lime); color: #000; }
+    .pstep.active { background: var(--lime-dim); border-color: var(--lime); color: var(--lime); cursor: default; }
     .progress-label { font-size: 11px; color: var(--muted); margin-top: 8px; font-weight: 500; }
 
     /* QUESTION */
@@ -321,6 +333,7 @@
       <div class="sb-sub">Client Portal</div>
     </div>
   </div>
+  <a class="sb-home" href="https://howelln.com" onclick="return confirmLeave(event, this.href)">← Howell'n Home</a>
   <div class="sb-section">Navigation</div>
   <div class="nav-item active" onclick="switchTab(0)" id="nav-0"><span class="nav-dot"></span><span class="nav-num">01</span> Services Questionnaire</div>
   <div class="nav-item" onclick="switchTab(1)" id="nav-1"><span class="nav-dot"></span><span class="nav-num">02</span> Schedule a Call</div>
@@ -357,6 +370,7 @@
           <h1 class="section-title">Let's build something<br/><em>extraordinary.</em></h1>
           <p class="section-sub" style="margin-bottom:0">New here? This is the best place to start. Tell us about your brand and what you need. It takes about 10 minutes, and we'll come back with ideas and next steps. Already booked in with us? Fill this out before kickoff so we arrive prepared.</p>
         </div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
         <div class="eyebrow">Getting Started</div>
         <h2 class="section-title">Tell us about you.</h2>
         <p class="section-sub">Start with the basics, so we know who we're talking to.</p>
@@ -1345,8 +1359,42 @@
 
 </div><!-- /main -->
 
+<div class="leave-modal" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+  <div class="leave-box">
+    <h3 id="leaveTitle">Leave the questionnaire?</h3>
+    <p>Your answers haven't been sent yet, so you'll lose them if you leave now.</p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="leaveNow()">Leave anyway</button>
+      <button class="btn btn-lime" onclick="closeLeave()">Stay &amp; finish</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const answers = {};
+  let formSubmitted = false;
+
+  // Has the visitor started the questionnaire without sending it?
+  function hasUnsavedAnswers() {
+    if (formSubmitted) return false;
+    if (Object.keys(answers).length) return true;
+    return [...document.querySelectorAll('#tab-0 input[type="text"], #tab-0 input:not([type]), #tab-0 input[type="email"], #tab-0 input[type="tel"], #tab-0 textarea')].some(el => el.value.trim());
+  }
+
+  let leaveTo = null;
+  function confirmLeave(e, href) {
+    if (!hasUnsavedAnswers()) return true;
+    e.preventDefault();
+    leaveTo = href;
+    document.getElementById("leaveModal").classList.add("open");
+    return false;
+  }
+  function closeLeave() { document.getElementById("leaveModal").classList.remove("open"); leaveTo = null; }
+  function leaveNow() { const to = leaveTo; formSubmitted = true; closeLeave(); if (to) window.location.href = to; }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLeave(); });
+
+  // Browser's own warning on refresh / closing the tab mid-questionnaire
+  window.addEventListener("beforeunload", e => { if (hasUnsavedAnswers()) { e.preventDefault(); e.returnValue = ""; } });
   const selectedServices = new Set();
 
   // Which screens map to which services
@@ -1358,7 +1406,7 @@
     8: "Marketing Strategy",
     9: "Content Creation"
   };
-  const SCREEN_NAMES = { 1: "Your Project", 2: "Branding & Identity", 3: "Social Media", 4: "Web Design & Development",
+  const SCREEN_NAMES = { 0: "About You", 1: "Your Project", 2: "Branding & Identity", 3: "Social Media", 4: "Web Design & Development",
     5: "Photography & Video", 8: "Marketing Strategy", 9: "Content Creation", 10: "Getting Set Up", 6: "Audience & Voice" };
 
   // Build the ordered list of screens to show based on selections
@@ -1373,18 +1421,21 @@
   }
 
   let screenOrder = [0, 1, 6, 7];
+  document.addEventListener("DOMContentLoaded", updateProgress);
   let currentScreenIndex = 0;
 
   // Fill each screen's progress bar and "Section X of Y" from the current path
   function updateProgress() {
-    const sections = screenOrder.filter(s => s !== 0 && s !== 7);
+    const sections = screenOrder.filter(s => s !== 7);
     sections.forEach((num, i) => {
       const screen = document.getElementById("qs-" + num);
       if (!screen) return;
       const steps = screen.querySelector(".progress-steps");
       const label = screen.querySelector(".progress-label");
-      if (steps) steps.innerHTML = sections.map((_, j) =>
-        `<div class="pstep${j < i ? " done" : j === i ? " active" : ""}"></div>`).join("");
+      if (steps) steps.innerHTML = sections.map((n, j) =>
+        `<button type="button" class="pstep${j < i ? " done" : j === i ? " active" : ""}" onclick="goToQScreen(${n})"` +
+        ` title="${SCREEN_NAMES[n] || ""}" aria-label="Go to section ${j + 1}: ${SCREEN_NAMES[n] || ""}"` +
+        `${j === i ? ' aria-current="step"' : ""}>${j + 1}</button>`).join("");
       if (label) label.textContent = `Section ${i + 1} of ${sections.length} · ${SCREEN_NAMES[num] || ""}`;
     });
   }
@@ -1497,6 +1548,7 @@
           group.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
           chip.classList.add("selected");
           answers[key] = chip.dataset.val;
+          if (key === "clientStage") { screenOrder = buildScreenOrder(); updateProgress(); }
         }
       });
     });
@@ -1524,6 +1576,7 @@
 
   // Submit
   function submitForm() {
+    formSubmitted = true;
     const textFields = [
       ["clientName","clientName"],["brandName","brandName"],["clientEmail","clientEmail"],
       ["clientPhone","clientPhone"],["clientLocation","clientLocation"],
