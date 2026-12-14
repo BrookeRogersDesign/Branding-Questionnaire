@@ -193,6 +193,9 @@
     .resource-icon { font-size: 22px; }
     .resource-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
     .resource-meta { font-size: 12px; color: var(--muted); }
+    .insight-card { align-items: flex-start; padding: 22px 24px; }
+    .insight-card .resource-left { align-items: flex-start; }
+    .insight-card .resource-meta { font-size: 13.5px; color: var(--off-white); line-height: 1.65; max-width: 620px; margin-top: 4px; }
     .resource-btn { font-size: 12px; font-weight: 700; color: var(--lime); text-decoration: none; background: var(--lime-dim); border: 1px solid rgba(176,242,51,0.22); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
 
     /* MOBILE */
@@ -1344,13 +1347,17 @@
 
   <div class="tab-panel" id="tab-4">
     <div class="panel-wrap">
-      <div class="eyebrow">Downloads & Links</div>
-      <h2 class="section-title">Resources for you.</h2>
-      <p class="section-sub">Everything you need to prepare for working together.</p>
+      <div class="eyebrow">How We Work</div>
+      <h2 class="section-title">What you get with us.</h2>
+      <p class="section-sub">A few things that come with every Howell'n project.</p>
       <div class="resource-list">
-        <div class="resource-card"><div class="resource-left"><div class="resource-icon">📄</div><div><div class="resource-name">Brand Prep Guide</div><div class="resource-meta">PDF · Coming soon</div></div></div><span class="resource-btn" style="opacity:0.4;cursor:default">Soon</span></div>
-        <div class="resource-card"><div class="resource-left"><div class="resource-icon">🎨</div><div><div class="resource-name">Mood Board Template</div><div class="resource-meta">Figma · Coming soon</div></div></div><span class="resource-btn" style="opacity:0.4;cursor:default">Soon</span></div>
-        <div class="resource-card"><div class="resource-left"><div class="resource-icon">📋</div><div><div class="resource-name">Client Onboarding Checklist</div><div class="resource-meta">PDF · Coming soon</div></div></div><span class="resource-btn" style="opacity:0.4;cursor:default">Soon</span></div>
+        <div class="resource-card insight-card"><div class="resource-left"><div class="resource-icon">🗂️</div><div><div class="resource-name">Your own client hub</div><div class="resource-meta">Every project gets a private client portal: one home for timelines, feedback, approvals, files and messages. No more digging through email threads.</div></div></div></div>
+        <div class="resource-card insight-card"><div class="resource-left"><div class="resource-icon">📐</div><div><div class="resource-name">In-depth brand guidelines</div><div class="resource-meta">Not a one-page logo sheet. Detailed guidelines covering logo use, color, typography, imagery and voice, with real examples, so anyone on your team can use your brand right.</div></div></div></div>
+        <div class="resource-card insight-card"><div class="resource-left"><div class="resource-icon">🎨</div><div><div class="resource-name">Extensive moodboarding &amp; research</div><div class="resource-meta">Before we design anything, we dig into your market, competitors and audience, then build moodboards that set the direction, so there are no surprises later.</div></div></div></div>
+      </div>
+
+      <div class="eyebrow" style="margin-top:44px">Helpful Links</div>
+      <div class="resource-list">
         <div class="resource-card"><div class="resource-left"><div class="resource-icon">🌐</div><div><div class="resource-name">Howell'n Website</div><div class="resource-meta">howelln.com</div></div></div><a href="https://howelln.com" target="_blank" class="resource-btn">Visit →</a></div>
         <div class="resource-card" onclick="switchTab(3)" style="cursor:pointer;"><div class="resource-left"><div class="resource-icon">🖥️</div><div><div class="resource-name">Web Hosting & Maintenance</div><div class="resource-meta">View our hosting plans</div></div></div><span class="resource-btn">View Plans →</span></div>
       </div>
@@ -1466,7 +1473,7 @@
 
   // Tab switching
   const tabTitles = ["Services Questionnaire", "Schedule a Call", "About Us", "Web Hosting", "Resources"];
-  const tabSubs = ["Fill out the form to get started", "Let's find a time to connect", "Meet the Howell'n team", "Managed hosting & maintenance plans", "Helpful guides & links"];
+  const tabSubs = ["Fill out the form to get started", "Let's find a time to connect", "Meet the Howell'n team", "Managed hosting & maintenance plans", "How we work & helpful links"];
 
     function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
