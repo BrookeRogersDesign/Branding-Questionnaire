@@ -353,13 +353,19 @@
       <!-- Screen 0: Welcome -->
       <div class="q-screen active" id="qs-0">
         <div class="welcome-card">
-          <div class="eyebrow">Welcome to the Portal</div>
+          <div class="eyebrow">Welcome to Howell'n</div>
           <h1 class="section-title">Let's build something<br/><em>extraordinary.</em></h1>
-          <p class="section-sub" style="margin-bottom:0">This is your onboarding hub. Fill out the questionnaire, book a call, or explore what we do — all in one place.</p>
+          <p class="section-sub" style="margin-bottom:0">New here? This is the best place to start. Tell us about your brand and what you need. It takes about 10 minutes, and we'll come back with ideas and next steps. Already booked in with us? Fill this out before kickoff so we arrive prepared.</p>
         </div>
         <div class="eyebrow">Getting Started</div>
         <h2 class="section-title">Tell us about you.</h2>
-        <p class="section-sub">Before we dive in, let's get the basics.</p>
+        <p class="section-sub">Start with the basics, so we know who we're talking to.</p>
+        <div class="question-block"><label class="q-label">Where are you at with us?</label>
+          <div class="chip-group" data-key="clientStage">
+            <div class="chip" data-val="Just exploring">Just exploring, getting to know Howell'n</div>
+            <div class="chip" data-val="Booked / deposit paid">I've paid a deposit, we're booked in</div>
+          </div>
+        </div>
         <div class="question-block"><label class="q-label">What's your name?</label><input type="text" id="clientName" placeholder="First name is fine!" /></div>
         <div class="question-block"><label class="q-label">Your brand or business name?</label><input type="text" id="brandName" placeholder="e.g. Bloom Studio" /></div>
         <div class="question-block"><label class="q-label">Your email address?</label><input type="text" id="clientEmail" placeholder="so we can follow up with you" /></div>
@@ -380,8 +386,8 @@
 
       <!-- Screen 1: Services + Project Overview -->
       <div class="q-screen" id="qs-1">
-        <div class="progress-wrap"><div class="progress-steps"><div class="pstep done"></div><div class="pstep active"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div></div><div class="progress-label">Step 1 of 7 — Services & Overview</div></div>
-        <div class="eyebrow">Section 1 of 7</div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
+        <div class="eyebrow">Your Project</div>
         <h2 class="section-title">What are you looking for?</h2>
         <p class="section-sub">Select all the services you're interested in — questions will be customised to what you choose.</p>
 
@@ -440,12 +446,25 @@
             <div class="chip" data-val="No, first time">No — first time</div>
           </div>
         </div>
+        <div class="section-block">
+          <div class="section-block-title">The Big Picture</div>
+          <div class="question-block"><label class="q-label" for="whyNow">What's prompting this now?</label><span class="q-hint">What's not working, or what's changed?</span>
+            <textarea id="whyNow" placeholder="e.g. Our brand feels outdated, sales have plateaued, we're launching something new..."></textarea>
+          </div>
+          <div class="question-block"><label class="q-label" for="successLooksLike">Six months from now, what would make this a win?</label>
+            <textarea id="successLooksLike" placeholder="e.g. A brand we're proud to share, twice the inquiries, a site that actually books clients..."></textarea>
+          </div>
+          <div class="question-block"><label class="q-label" for="decisionMaker">Who else is involved in decisions?</label>
+            <input type="text" id="decisionMaker" placeholder="e.g. Just me, my business partner, our marketing lead..." />
+          </div>
+        </div>
+
         <div class="btn-row"><button class="btn btn-ghost" onclick="goToQScreen(0)">← Back</button><button class="btn btn-lime" onclick="nextServiceScreen(1)">Next →</button></div>
       </div>
 
       <!-- Screen 2: Branding Questions -->
       <div class="q-screen" id="qs-2">
-        <div class="progress-wrap"><div class="progress-steps"><div class="pstep done"></div><div class="pstep done"></div><div class="pstep active"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div></div><div class="progress-label" id="progress-2">Branding & Identity</div></div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
         <div class="eyebrow" id="eyebrow-2">Branding & Identity</div>
         <h2 class="section-title">Brand Identity</h2>
         <p class="section-sub">Let's explore the visual DNA of your brand.</p>
@@ -519,7 +538,7 @@
 
       <!-- Screen 3: Social Media Questions -->
       <div class="q-screen" id="qs-3">
-        <div class="progress-wrap"><div class="progress-steps"><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep active"></div><div class="pstep"></div><div class="pstep"></div><div class="pstep"></div></div><div class="progress-label" id="progress-3">Social Media</div></div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
         <div class="eyebrow">Social Media</div>
         <h2 class="section-title">Social Media & Content</h2>
         <p class="section-sub">Help us understand your social presence and goals.</p>
@@ -591,7 +610,7 @@
 
       <!-- Screen 4: Web Design Questions -->
       <div class="q-screen" id="qs-4">
-        <div class="progress-wrap"><div class="progress-steps"><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep active"></div><div class="pstep"></div><div class="pstep"></div></div><div class="progress-label" id="progress-4">Web Design & Development</div></div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
         <div class="eyebrow">Web Design & Development</div>
         <h2 class="section-title">Website & Digital</h2>
         <p class="section-sub">Let's map out exactly what you need online.</p>
@@ -669,7 +688,7 @@
 
       <!-- Screen 5: Photography & Video -->
       <div class="q-screen" id="qs-5">
-        <div class="progress-wrap"><div class="progress-steps"><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep active"></div><div class="pstep"></div></div><div class="progress-label" id="progress-5">Photography & Video</div></div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
         <div class="eyebrow">Photography & Video</div>
         <h2 class="section-title">Photography & Video</h2>
         <p class="section-sub">Tell us about your visual content needs.</p>
@@ -726,10 +745,188 @@
         <div class="btn-row"><button class="btn btn-ghost" onclick="prevServiceScreen(5)">← Back</button><button class="btn btn-lime" onclick="nextServiceScreen(5)">Next →</button></div>
       </div>
 
+      <!-- Screen 8: Marketing Strategy -->
+      <div class="q-screen" id="qs-8">
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
+        <div class="eyebrow">Marketing Strategy</div>
+        <h2 class="section-title">Marketing &amp; Growth</h2>
+        <p class="section-sub">Tell us how people find you today, and where you want to grow.</p>
+
+        <div class="section-block">
+          <div class="section-block-title">Where You Are Now</div>
+          <div class="question-block"><label class="q-label">Where do you market today? (select all that apply)</label>
+            <div class="chip-group" data-key="marketingChannels">
+              <div class="chip" data-val="Organic social">Organic Social</div>
+              <div class="chip" data-val="Paid social ads">Paid Social Ads</div>
+              <div class="chip" data-val="Google ads">Google Ads</div>
+              <div class="chip" data-val="Email">Email</div>
+              <div class="chip" data-val="SEO">SEO / Search</div>
+              <div class="chip" data-val="Events / pop-ups">Events &amp; Pop-ups</div>
+              <div class="chip" data-val="Word of mouth">Word of Mouth</div>
+              <div class="chip" data-val="Print">Print</div>
+              <div class="chip" data-val="Nothing yet">Nothing Yet</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label">Roughly how much do you spend on ads each month?</label>
+            <div class="chip-group" data-key="adSpend">
+              <div class="chip" data-val="None yet">None Yet</div>
+              <div class="chip" data-val="Under $500">Under $500</div>
+              <div class="chip" data-val="$500–$2k">$500–$2k</div>
+              <div class="chip" data-val="$2k–$5k">$2k–$5k</div>
+              <div class="chip" data-val="$5k+">$5k+</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label">How big is your email list?</label>
+            <div class="chip-group" data-key="emailList">
+              <div class="chip" data-val="No list yet">No List Yet</div>
+              <div class="chip" data-val="Under 500">Under 500</div>
+              <div class="chip" data-val="500–2k">500–2k</div>
+              <div class="chip" data-val="2k–10k">2k–10k</div>
+              <div class="chip" data-val="10k+">10k+</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label" for="marketingWorked">What's worked for you, and what's flopped?</label>
+            <textarea id="marketingWorked" placeholder="e.g. Referrals bring our best clients, but Facebook ads never paid off..."></textarea>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-block-title">Where You Want to Go</div>
+          <div class="question-block"><label class="q-label">What do you need from us? (select all that apply)</label>
+            <div class="chip-group" data-key="marketingScope">
+              <div class="chip" data-val="Full marketing strategy">Full Marketing Strategy</div>
+              <div class="chip" data-val="Paid ads management">Paid Ads Management</div>
+              <div class="chip" data-val="Email marketing">Email Marketing</div>
+              <div class="chip" data-val="Launch / campaign plan">Launch or Campaign Plan</div>
+              <div class="chip" data-val="SEO">SEO</div>
+              <div class="chip" data-val="Analytics & reporting">Analytics &amp; Reporting</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label">How will you know it's working? (select all that apply)</label>
+            <div class="chip-group" data-key="marketingKPIs">
+              <div class="chip" data-val="More leads / inquiries">More Leads &amp; Inquiries</div>
+              <div class="chip" data-val="More sales">More Sales</div>
+              <div class="chip" data-val="More bookings">More Bookings</div>
+              <div class="chip" data-val="Reach / followers">Reach &amp; Followers</div>
+              <div class="chip" data-val="Website traffic">Website Traffic</div>
+              <div class="chip" data-val="Email sign-ups">Email Sign-ups</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label" for="marketingTools">Any marketing tools you already use?</label>
+            <input type="text" id="marketingTools" placeholder="e.g. Mailchimp, Klaviyo, Meta Ads Manager, Google Analytics, or nothing yet..." />
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn btn-ghost" onclick="prevServiceScreen(8)">← Back</button><button class="btn btn-lime" onclick="nextServiceScreen(8)">Next →</button></div>
+      </div>
+
+      <!-- Screen 9: Content Creation -->
+      <div class="q-screen" id="qs-9">
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
+        <div class="eyebrow">Content Creation</div>
+        <h2 class="section-title">Words &amp; Content</h2>
+        <p class="section-sub">Help us understand what you need written, and how you want to sound.</p>
+
+        <div class="section-block">
+          <div class="section-block-title">What You Need</div>
+          <div class="question-block"><label class="q-label">What do you need created? (select all that apply)</label>
+            <div class="chip-group" data-key="contentNeeds">
+              <div class="chip" data-val="Website copy">Website Copy</div>
+              <div class="chip" data-val="Blog posts">Blog Posts</div>
+              <div class="chip" data-val="Newsletters">Newsletters</div>
+              <div class="chip" data-val="Social captions">Social Captions</div>
+              <div class="chip" data-val="Product descriptions">Product Descriptions</div>
+              <div class="chip" data-val="Video / reel scripts">Video &amp; Reel Scripts</div>
+              <div class="chip" data-val="Bios / press">Bios &amp; Press</div>
+              <div class="chip" data-val="Pitch deck">Pitch Deck</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label">How much, and how often?</label>
+            <div class="chip-group" data-key="contentVolume">
+              <div class="chip" data-val="One-off project">One-off Project</div>
+              <div class="chip" data-val="A few pieces a month">A Few Pieces a Month</div>
+              <div class="chip" data-val="Weekly">Weekly</div>
+              <div class="chip" data-val="Ongoing retainer">Ongoing Retainer</div>
+              <div class="chip" data-val="Not sure yet">Not Sure Yet</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label">Who creates your content right now?</label>
+            <div class="chip-group" data-key="contentOwner">
+              <div class="chip" data-val="Me / the founder">Me (the Founder)</div>
+              <div class="chip" data-val="Someone on our team">Someone on Our Team</div>
+              <div class="chip" data-val="A freelancer">A Freelancer</div>
+              <div class="chip" data-val="Nobody yet">Nobody Yet</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-block-title">Your Voice</div>
+          <div class="question-block"><label class="q-label" for="contentTopics">What topics do you want to be known for?</label>
+            <textarea id="contentTopics" placeholder="e.g. Sustainable design, small-business tips, behind the scenes of our process..."></textarea>
+          </div>
+          <div class="question-block"><label class="q-label" for="contentVoiceExamples">Any writing you love, yours or someone else's?</label>
+            <textarea id="contentVoiceExamples" placeholder="Links or brand names: the kind of voice you want to sound like..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn btn-ghost" onclick="prevServiceScreen(9)">← Back</button><button class="btn btn-lime" onclick="nextServiceScreen(9)">Next →</button></div>
+      </div>
+
+      <!-- Screen 10: Booked clients: getting set up -->
+      <div class="q-screen" id="qs-10">
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
+        <div class="eyebrow">You're Booked In</div>
+        <h2 class="section-title">Let's get you set up.</h2>
+        <p class="section-sub">Thank you for your deposit! A few practical details so we can hit the ground running at kickoff.</p>
+
+        <div class="section-block">
+          <div class="section-block-title">Working Together</div>
+          <div class="question-block"><label class="q-label" for="mainContact">Who's our main point of contact?</label>
+            <input type="text" id="mainContact" placeholder="Name, role and best email" />
+          </div>
+          <div class="question-block"><label class="q-label">How do you like to communicate?</label>
+            <div class="chip-group" data-key="commsPref">
+              <div class="chip" data-val="Email">Email</div>
+              <div class="chip" data-val="Text">Text</div>
+              <div class="chip" data-val="Phone call">Phone Call</div>
+              <div class="chip" data-val="Video call">Video Call</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label">How often would you like check-ins?</label>
+            <div class="chip-group" data-key="checkIns">
+              <div class="chip" data-val="Weekly">Weekly</div>
+              <div class="chip" data-val="Every two weeks">Every Two Weeks</div>
+              <div class="chip" data-val="At milestones only">At Milestones Only</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label" for="keyDates">Any key dates we should plan around?</label>
+            <textarea id="keyDates" placeholder="Launches, events, holidays, times you're away..."></textarea>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-block-title">Access &amp; Files</div>
+          <div class="question-block"><label class="q-label">Which accounts will we need access to? (select all that apply)</label><span class="q-hint">Please don't share passwords here. We'll set up access securely on our kickoff call.</span>
+            <div class="chip-group" data-key="accessNeeded">
+              <div class="chip" data-val="Instagram / social">Instagram &amp; Social</div>
+              <div class="chip" data-val="Website / domain">Website &amp; Domain</div>
+              <div class="chip" data-val="Google Business">Google Business</div>
+              <div class="chip" data-val="Ad accounts">Ad Accounts</div>
+              <div class="chip" data-val="Email platform">Email Platform</div>
+              <div class="chip" data-val="Shared drive">Google Drive / Dropbox</div>
+              <div class="chip" data-val="Not sure yet">Not Sure Yet</div>
+            </div>
+          </div>
+          <div class="question-block"><label class="q-label" for="filesToShare">What files can you send our way?</label>
+            <textarea id="filesToShare" placeholder="Logos, photos, brand guides, past campaigns... We'll send you a link to upload them."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row"><button class="btn btn-ghost" onclick="prevServiceScreen(10)">← Back</button><button class="btn btn-lime" onclick="nextServiceScreen(10)">Next →</button></div>
+      </div>
+
       <!-- Screen 6: Voice, Audience & Competitors -->
       <div class="q-screen" id="qs-6">
-        <div class="progress-wrap"><div class="progress-steps"><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep done"></div><div class="pstep active"></div></div><div class="progress-label">Step 6 of 7 — Audience & Competitors</div></div>
-        <div class="eyebrow">Section 6 of 7</div>
+        <div class="progress-wrap"><div class="progress-steps"></div><div class="progress-label"></div></div>
+        <div class="eyebrow">Audience &amp; Voice</div>
         <h2 class="section-title">Your Audience & Voice</h2>
         <p class="section-sub">Help us understand who you're talking to and how you want to sound.</p>
 
@@ -1157,15 +1354,20 @@
     2: "Branding & Identity",
     3: "Social Media Management",
     4: "Web Design & Development",
-    5: "Photography & Video"
+    5: "Photography & Video",
+    8: "Marketing Strategy",
+    9: "Content Creation"
   };
+  const SCREEN_NAMES = { 1: "Your Project", 2: "Branding & Identity", 3: "Social Media", 4: "Web Design & Development",
+    5: "Photography & Video", 8: "Marketing Strategy", 9: "Content Creation", 10: "Getting Set Up", 6: "Audience & Voice" };
 
   // Build the ordered list of screens to show based on selections
   function buildScreenOrder() {
     const order = [0, 1]; // always show welcome + services
-    [2, 3, 4, 5].forEach(s => {
+    [2, 3, 4, 5, 8, 9].forEach(s => {
       if (selectedServices.has(SERVICE_SCREENS[s])) order.push(s);
     });
+    if (answers["clientStage"] === "Booked / deposit paid") order.push(10); // booked clients only
     order.push(6, 7); // always show audience + thank you
     return order;
   }
@@ -1173,8 +1375,24 @@
   let screenOrder = [0, 1, 6, 7];
   let currentScreenIndex = 0;
 
+  // Fill each screen's progress bar and "Section X of Y" from the current path
+  function updateProgress() {
+    const sections = screenOrder.filter(s => s !== 0 && s !== 7);
+    sections.forEach((num, i) => {
+      const screen = document.getElementById("qs-" + num);
+      if (!screen) return;
+      const steps = screen.querySelector(".progress-steps");
+      const label = screen.querySelector(".progress-label");
+      if (steps) steps.innerHTML = sections.map((_, j) =>
+        `<div class="pstep${j < i ? " done" : j === i ? " active" : ""}"></div>`).join("");
+      if (label) label.textContent = `Section ${i + 1} of ${sections.length} · ${SCREEN_NAMES[num] || ""}`;
+    });
+  }
+
   function goToQScreen(idx) {
-    document.querySelectorAll(".q-screen").forEach((s, i) => s.classList.toggle("active", i === idx));
+    screenOrder = buildScreenOrder();
+    updateProgress();
+    document.querySelectorAll(".q-screen").forEach(s => s.classList.toggle("active", s.id === "qs-" + idx));
     window.scrollTo({ top: 0, behavior: "smooth" });
     currentScreenIndex = screenOrder.indexOf(idx);
   }
@@ -1258,11 +1476,13 @@
     }
     answers["services"] = [...selectedServices].join(", ");
     screenOrder = buildScreenOrder();
+    updateProgress();
   }
 
   // Chip groups — multi-select for marked keys
   const MULTI_CHIPS = ["platforms", "brandAssets", "socialPlatforms", "contentTypes", "shootType",
-    "contentUsage", "websitePages", "socialScope"];
+    "contentUsage", "websitePages", "socialScope", "marketingChannels", "marketingScope", "marketingKPIs",
+    "contentNeeds", "accessNeeded"];
 
   document.querySelectorAll(".chip-group").forEach(group => {
     const key = group.dataset.key;
@@ -1315,6 +1535,10 @@
       ["taglineIdeas","taglineIdeas"],["idealCustomer","idealCustomer"],
       ["brandsLove","brandsLove"],["competitors","competitors"],
       ["standApart","standApart"],["finalNotes","finalNotes"],
+      ["whyNow","whyNow"],["successLooksLike","successLooksLike"],["decisionMaker","decisionMaker"],
+      ["marketingWorked","marketingWorked"],["marketingTools","marketingTools"],
+      ["contentTopics","contentTopics"],["contentVoiceExamples","contentVoiceExamples"],
+      ["mainContact","mainContact"],["keyDates","keyDates"],["filesToShare","filesToShare"],
     ];
     textFields.forEach(([id, key]) => { const el = document.getElementById(id); if (el) answers[key] = el.value.trim(); });
 
@@ -1325,17 +1549,18 @@
     fetch("https://formspree.io/f/xreonkwy", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ _subject: "🐺 New Client Questionnaire — " + (answers["brandName"] || "New Client"), ...answers })
+      body: JSON.stringify({ _subject: (answers["clientStage"] === "Booked / deposit paid" ? "Booked Client Questionnaire — " : "New Inquiry Questionnaire — ") + (answers["brandName"] || "New Client"), ...answers })
     }).catch(() => {});
 
     document.getElementById("thankName").textContent = answers["clientName"] || "there";
 
     const summaryMap = [
-      ["Services", "services"], ["Name", "clientName"], ["Brand", "brandName"],
+      ["Client Stage", "clientStage"], ["Services", "services"], ["Name", "clientName"], ["Brand", "brandName"],
       ["Email", "clientEmail"], ["Phone", "clientPhone"], ["Location", "clientLocation"],
       ["How they found us", "referral"], ["Project Goal", "projectGoal"],
       ["Launch Deadline", "launchDeadline"], ["Timeline", "timeline"], ["Budget", "budget"],
       ["Prior Agency Experience", "priorAgency"],
+      ["Why Now", "whyNow"], ["Success in 6 Months", "successLooksLike"], ["Decision Makers", "decisionMaker"],
       ["Brand Stage", "brandStage"], ["Brand Persona", "brandPersona"], ["Brand in 3 Words", "threeWords"],
       ["Color Direction", "colorDirection"], ["Typography", "typography"],
       ["Brand Assets Needed", "brandAssets"], ["Brand Colors", "colors"],
@@ -1354,6 +1579,13 @@
       ["Shoot Location", "shootLocation"], ["Shot List", "shotList"],
       ["Deliverable Count", "deliverableCount"], ["Shoot Style", "shootStyle"],
       ["Shoot References", "shootRefs"],
+      ["Marketing Channels", "marketingChannels"], ["Monthly Ad Spend", "adSpend"], ["Email List Size", "emailList"],
+      ["What's Worked / Flopped", "marketingWorked"], ["Marketing Needs", "marketingScope"],
+      ["Success Measures", "marketingKPIs"], ["Marketing Tools", "marketingTools"],
+      ["Content Needed", "contentNeeds"], ["Content Volume", "contentVolume"], ["Current Content Creator", "contentOwner"],
+      ["Content Topics", "contentTopics"], ["Voice Examples", "contentVoiceExamples"],
+      ["Main Contact", "mainContact"], ["Communication", "commsPref"], ["Check-ins", "checkIns"],
+      ["Key Dates", "keyDates"], ["Account Access Needed", "accessNeeded"], ["Files to Share", "filesToShare"],
       ["Tone Formal→Conv.", "formalConversational"], ["Tone Serious→Playful", "seriousPlayful"],
       ["Tone Approachable→Premium", "approachablePremium"],
       ["Tagline Ideas", "taglineIdeas"], ["Ideal Customer", "idealCustomer"],
@@ -1374,7 +1606,7 @@
 
   function copySummary() {
     const items = document.querySelectorAll(".summary-item");
-    let text = "HOWELLN MEDIA — CLIENT QUESTIONNAIRE\n\n";
+    let text = "HOWELL'N — CLIENT QUESTIONNAIRE\n\n";
     items.forEach(item => {
       text += item.querySelector(".summary-q").textContent + "\n" + item.querySelector(".summary-a").innerText + "\n\n";
     });
